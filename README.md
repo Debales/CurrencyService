@@ -1,48 +1,58 @@
-# Servicio de Conversión de Divisas
+Servicio de conversión de divisas
 
-## Descripción
+Este proyecto consiste en una pequeña API desarrollada en .NET 8 que permite consultar transacciones y convertir sus importes a euros utilizando un conjunto de tipos de cambio definidos en archivos JSON.
 
-Este proyecto implementa una API REST en **.NET 8** que permite consultar transacciones y convertir sus importes a **EUR** utilizando tipos de cambio definidos en archivos JSON.
+La solución está organizada en varias capas para separar responsabilidades y mantener el código más claro.
 
-El sistema está estructurado siguiendo una arquitectura por capas para separar responsabilidades y facilitar el mantenimiento.
+Estructura del proyecto
 
----
+La solución está dividida en cuatro proyectos:
 
-## Arquitectura
+ServicioDivisas.Dominio
+Contiene las entidades principales del dominio (Transaccion, TipoCambio), las interfaces de repositorio y las excepciones propias del dominio.
 
-La solución se divide en cuatro proyectos:
+ServicioDivisas.Aplicacion
+Incluye los DTOs y el servicio principal que gestiona la lógica de aplicación (ServicioTransacciones).
 
-### Dominio
-Contiene las entidades del negocio y las interfaces principales.
+ServicioDivisas.Infraestructura
+Implementa los repositorios que leen los datos desde los archivos JSON y el convertidor de divisas que se encarga de realizar las conversiones entre monedas.
 
-- Entidades
-  - `Transaccion`
-  - `TipoCambio`
-- Interfaces
-  - `IRepositorioTransacciones`
-  - `IRepositorioTiposCambio`
-  - `IConvertidorDivisas`
-- Excepciones de dominio
+ServicioDivisas.Api
+Proyecto ASP.NET Core que expone los endpoints de la API.
 
-### Aplicación
-Contiene la lógica de aplicación y los casos de uso.
+Endpoints disponibles
 
-- DTOs de transferencia
-- Servicio principal:
-  - `ServicioTransacciones`
+GET /api/Transacciones
+Devuelve todas las transacciones cargadas desde el archivo JSON.
 
-### Infraestructura
-Implementa el acceso a datos y servicios concretos.
+GET /api/TiposCambio
+Devuelve todos los tipos de cambio disponibles.
 
-- Lectura de JSON
-- Implementación de repositorios
-- Convertidor de divisas
+GET /api/Transacciones/{sku}/eur
+Devuelve las transacciones de un SKU concreto convertidas a EUR junto con el total.
 
-### API
-Proyecto ASP.NET Core que expone los endpoints REST.
+Ejemplo:
 
----
+GET /api/Transacciones/T20064/eur
 
-## Endpoints disponibles
+Ejecución del proyecto
 
-### Obtener todas las transacciones
+Desde la carpeta raíz del proyecto:
+
+dotnet build
+
+Después ejecutar la API:
+
+cd ServicioDivisas.Api
+dotnet run
+
+La API quedará disponible en una dirección similar a:
+
+http://localhost:5275
+
+Tecnologías utilizadas
+
+.NET 8
+ASP.NET Core Web API
+LINQ
+System.Text.Json
