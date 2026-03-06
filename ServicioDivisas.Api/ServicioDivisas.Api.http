@@ -1,0 +1,6 @@
+@ServicioDivisas.Api_HostAddress = http://localhost:5275
+
+GET {{ServicioDivisas.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

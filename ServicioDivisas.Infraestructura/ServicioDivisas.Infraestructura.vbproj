@@ -1,0 +1,12 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\ServicioDivisas.Dominio\ServicioDivisas.Dominio.vbproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <RootNamespace>ServicioDivisas.Infraestructura</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>
